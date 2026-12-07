@@ -1,0 +1,56 @@
+/**
+ * Cloudflare Worker config for the Octopus Energy MCP server.
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "octopus-mcp-worker",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-05-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Disable the default *.workers.dev URL. The Worker is only reachable
+  // via the custom domain below — closes the back-door route by which a
+  // .workers.dev URL could be discovered and bypass DNS/zone controls.
+  "workers_dev": false,
+
+  "routes": [
+    {
+      "pattern": "octopus-mcp.example.com",
+      "custom_domain": true
+    }
+  ],
+
+  "vars": {
+    // Public host used by the OAuth provider library to construct issuer URLs.
+    "WORKER_PUBLIC_HOST": "octopus-mcp.example.com"
+  },
+
+  // OAUTH_KV is REQUIRED by @cloudflare/workers-oauth-provider. Stores
+  // issued access/refresh tokens, registered clients, PKCE state. The
+  // library expects exactly this binding name.
+  "kv_namespaces": [
+    {
+      "binding": "OAUTH_KV",
+      "id": "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+    }
+  ],
+
+  // Rate limit on /oauth/register (DCR). RFC 7591 requires DCR to be
+  // unauthenticated; without this, anyone could flood OAUTH_KV with junk
+  // client registrations. 10 requests / 60 seconds per source IP.
+  "unsafe": {
+    "bindings": [
+      {
+        "name": "DCR_RATELIMIT",
+        "type": "ratelimit",
+        "namespace_id": "9001",
+        "simple": { "limit": 10, "period": 60 }
+      }
+    ]
+  },
+
+  "observability": {
+    "enabled": true
+  }
+}

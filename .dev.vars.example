@@ -1,0 +1,8 @@
+# Copy to .dev.vars for local `wrangler dev` runs. Never commit .dev.vars.
+# Production values live in Cloudflare via `wrangler secret put`.
+OCTOPUS_API_KEY=sk_live_xxx
+OCTOPUS_ACCOUNT_NUMBER=A-XXXXXXXX
+ELECTRICITY_MPAN=1900000000000
+ELECTRICITY_SERIAL=00X0000000
+# Gas is auto-discovered from the account (MPRN + active meter) — no gas vars needed.
+ADMIN_SECRET=generate_with_openssl_rand_hex_32

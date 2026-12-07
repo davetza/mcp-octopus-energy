@@ -1,0 +1,26 @@
+{
+  "name": "octopus-mcp-worker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Remote MCP server wrapping the Octopus Energy REST API for use with Claude (Code, Web, iOS).",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail --format pretty",
+    "test": "vitest run",
+    "type-check": "tsc --noEmit",
+    "cf-typegen": "wrangler types"
+  },
+  "dependencies": {
+    "@cloudflare/workers-oauth-provider": "^0.7.0",
+    "@modelcontextprotocol/sdk": "^1.20.0",
+    "hono": "^4.12.21",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.1",
+    "typescript": "^5.6.3",
+    "vitest": "^4.1.7",
+    "wrangler": "^4.79.0"
+  }
+}
